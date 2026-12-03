@@ -68,6 +68,20 @@ document.addEventListener("DOMContentLoaded", () => {
   );
   revealTargets.forEach((el) => observer.observe(el));
 
+  /* ---------- Tableau E5 : bouton ouvrir / fermer ---------- */
+  const e5Toggle = document.getElementById("e5-toggle");
+  const e5Panel = document.getElementById("e5-panel");
+
+  if (e5Toggle && e5Panel) {
+    const e5Label = e5Toggle.querySelector(".e5-toggle-label");
+
+    e5Toggle.addEventListener("click", () => {
+      const isOpen = e5Panel.classList.toggle("is-open");
+      e5Toggle.setAttribute("aria-expanded", String(isOpen));
+      e5Label.textContent = isOpen ? "Fermer le tableau" : "Ouvrir le tableau";
+    });
+  }
+
   const backToTop = document.getElementById("back-to-top");
   if (backToTop) {
     backToTop.addEventListener("click", () => {
